@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [ dev, main, 'feature/**' ]
+  pull_request:
+    branches: [ dev, main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        dotnet: [ '7.0' ]
+        node: [ '18' ]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v3
+        with:
+          dotnet-version: ${{ matrix.dotnet }}
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Build .NET projects
+        run: |
+          echo "No .NET projects yet" 
+      - name: Install UI deps
+        run: |
+          echo "No UI project yet"
+      - name: Run tests
+        run: |
+          echo "No tests configured"
